@@ -1,9 +1,6 @@
 import { z } from "zod";
-import path from "node:path";
-import { config } from "dotenv";
-
-// apps/api/src/config -> naik dua level ke apps/api/.env
-config({ path: path.resolve(__dirname, "../../.env") });
+// Memuat file .env (apps/api/.env) dari lokasi yang benar untuk sumber maupun hasil build.
+import "./loadEnv.js";
 
 const emptyToUndefined = (v: unknown) =>
   typeof v === "string" && v.trim() === "" ? undefined : v;
